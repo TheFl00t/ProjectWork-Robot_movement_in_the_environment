@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "type": "route",
+    "format": 1,
+    "name": "maze_tour",
+    "map": "maze.json"
+  },
+  "loop": false,
+  "shortest_route": false,
+  "points": [
+    {
+      "position": [220.0, 590.0]
+    },
+    {
+      "position": [700.0, 500.0],
+      "wait": 1.0
+    },
+    {
+      "position": [110.0, 100.0],
+      "speed": 120.0
+    }
+  ]
+}

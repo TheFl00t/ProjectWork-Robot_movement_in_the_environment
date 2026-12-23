@@ -1,0 +1,29 @@
+{
+  "body": {
+    "radius": 20.0,
+    "style": {
+      "draw_mode": "FillAndOutline",
+      "fill_color": [0.2, 0.7, 1.0, 0.35],
+      "outline_color": [0.2, 0.8, 1.0, 1.0],
+      "line_width": 2.5
+    }
+  },
+  "motion": {
+    "max_speed": 150.0,
+    "linear_accel": 180.0,
+    "brake_decel": 420.0,
+    "max_angular_speed": 1.5707963,
+    "angular_accel": 4.0,
+    "reverse_speed_factor": 0.4
+  },
+  "lidar": {
+    "ray_count": 140,
+    "max_distance": 260.0,
+    "fov": 4.1887902
+  },
+  "navigation": {
+    "costmap_source": 0,
+    "algorithm": 0,
+    "cell_size": 20.0
+  }
+}

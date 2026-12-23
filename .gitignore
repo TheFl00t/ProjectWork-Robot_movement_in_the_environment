@@ -27,3 +27,7 @@ imgui.ini
 .hintrc
 
 !glfw3.dll
+# Scratch runs (research data in results/ is committed)
+results/scratch/
+# Run folders of experiments
+results/experiments/

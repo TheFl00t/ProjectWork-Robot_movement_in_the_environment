@@ -1,9 +1,8 @@
 #include "Robot.h"
 #include "../constants.h"
-#include "../view/Renderer.h"
 
 Robot::Robot(glm::vec2 pos, float radius, float velocity)
-    : Entity(pos), radius(radius), velocity(velocity), direction(glm::vec2(0.f)),
+    : Entity(pos), radius(radius), velocity(velocity),
     startPos(pos), startRadius(radius), startVelocity(velocity),
     lidar()
 {
@@ -33,10 +32,6 @@ bool Robot::getBounds(glm::vec2& outMin, glm::vec2& outMax) const {
 void Robot::resizeByGizmo(const glm::vec2& mousePos) {
     float calculatedRadius = mousePos.x - entityPos.x;
     setRadius(calculatedRadius);
-}
-
-void Robot::drawVisitor(Renderer* renderer) {
-    renderer->drawRobot(this);
 }
 
 void Robot::setRadius(float newRadius) {

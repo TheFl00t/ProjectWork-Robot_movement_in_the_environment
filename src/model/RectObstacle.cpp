@@ -1,6 +1,5 @@
 #include "RectObstacle.h"
 #include "../constants.h"
-#include "../view/Renderer.h"
 
 RectObstacle::RectObstacle(glm::vec2 pos, float width, float height)
     : Obstacle(pos),
@@ -40,10 +39,6 @@ void RectObstacle::resizeByGizmo(const glm::vec2& mousePos) {
     float calculatedW = (mousePos.x - entityPos.x) * 2.0f;
     float calculatedH = (mousePos.y - entityPos.y) * 2.0f;
     setDimensions(calculatedW, calculatedH);
-}
-
-void RectObstacle::drawVisitor(Renderer* renderer) {
-    renderer->drawRectObstacle(this);
 }
 
 float RectObstacle::intersectRay(const glm::vec2& rayStart, const glm::vec2& rayDir) const {

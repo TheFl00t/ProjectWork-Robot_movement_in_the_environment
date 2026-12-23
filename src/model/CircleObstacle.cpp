@@ -1,6 +1,5 @@
 #include "CircleObstacle.h"
 #include "../constants.h"
-#include "../view/Renderer.h"
 
 CircleObstacle::CircleObstacle(glm::vec2 pos, float radius)
     : Obstacle(pos),
@@ -32,10 +31,6 @@ bool CircleObstacle::getBounds(glm::vec2& outMin, glm::vec2& outMax) const {
 void CircleObstacle::resizeByGizmo(const glm::vec2& mousePos) {
     float calculatedRadius = mousePos.x - entityPos.x;
     setRadius(calculatedRadius);
-}
-
-void CircleObstacle::drawVisitor(Renderer* renderer) {
-    renderer->drawCircleObstacle(this);
 }
 
 float CircleObstacle::intersectRay(const glm::vec2& rayStart, const glm::vec2& rayDir) const {

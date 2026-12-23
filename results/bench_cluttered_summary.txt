@@ -1,0 +1,7 @@
+=== Benchmark: cluttered.json (cell 20 px, margin 4 px, grid 49x35, free cells 1045, pairs 200, seed 42, repeats 5, Theta* line-of-sight margin 1 cell) ===
+algorithm            found    mean_ms  median_ms  expanded  length_px  vs_best%  points  turn_deg
+AStarEuclid        200/200     0.0091     0.0055     124.8      535.3    101.38    24.2     357.7
+AStarOctile        200/200     0.0069     0.0044      98.5      535.3    101.38    24.2     329.8
+Dijkstra           200/200     0.0323     0.0345     579.0      535.3    101.38    24.2     264.8
+GreedyBestFirst    200/200     0.0025     0.0024      27.9      562.5    105.57    24.8     370.6
+ThetaStar          200/200     0.0428     0.0303     116.1      528.0    100.00    19.0     268.4

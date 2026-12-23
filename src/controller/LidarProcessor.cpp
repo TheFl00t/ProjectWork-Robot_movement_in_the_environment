@@ -8,10 +8,7 @@ void LidarProcessor::updateLidar(Robot& robot, const Environment& environment) {
     auto& impactPoints = lidar.getImpactPointsRef();
 
     glm::vec2 robotPos = robot.entityPos;
-
-    if (glm::length(robot.direction) > 1e-5f) {
-        robot.setAngle(std::atan2(robot.direction.y, robot.direction.x));
-    }
+    // напрямок лідара = курс робота theta
     float robotAngle = robot.getAngle();
 
     int rayCount = lidar.getRayCount();

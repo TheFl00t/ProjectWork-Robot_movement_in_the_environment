@@ -2,5 +2,6 @@
 
 enum class AppState {
     Simulation,
-    Editor
+    Editor,
+    Experiments // сторінка експериментів, симуляція стоїть
 };

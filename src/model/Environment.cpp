@@ -1,6 +1,5 @@
 #include "Environment.h"
 #include "../constants.h"
-#include "../view/Renderer.h"
 #include <algorithm>
 
 Environment::Environment(glm::vec2 pos, float width, float height) 
@@ -46,10 +45,6 @@ void Environment::resizeByGizmo(const glm::vec2& mousePos) {
     float calculatedW = mousePos.x - entityPos.x;
     float calculatedH = mousePos.y - entityPos.y;
     setDimensions(calculatedW, calculatedH);
-}
-
-void Environment::drawVisitor(Renderer* renderer) {
-    renderer->drawEnvironment(this);
 }
 
 void Environment::setDimensions(float w, float h) {

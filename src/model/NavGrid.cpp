@@ -3,7 +3,12 @@
 #include "CircleObstacle.h"
 #include "RectObstacle.h"
 
-void NavGrid::bake(const Environment& env, float robotRadius, const class Robot* robot, bool useLidar, bool forceClear) {
+bool NavGrid::bake(const Environment& env, float robotRadius, const class Robot* robot, bool useLidar, bool forceClear) {
+    bool changed = false;
+    // Клітинка заблокована, якщо центр ближче ніж clearance до перешкоди чи стіни
+    // clearance = радіус робота + запас безпеки
+    const float clearance = robotRadius + safetyMargin;
+
     int newCols = static_cast<int>(std::ceil(env.width / cellSize));
     int newRows = static_cast<int>(std::ceil(env.height / cellSize));
 
@@ -13,11 +18,10 @@ void NavGrid::bake(const Environment& env, float robotRadius, const class Robot*
         this->cols = newCols;
         this->rows = newRows;
         blocked.assign(cols, std::vector<bool>(rows, false));
+        changed = true; // сітку збудовано заново
 
         // Якщо ми повернулися у звичайний статичний режим (GSE), одразу запікаємо зовнішні стіни арени
         if (!useLidar) {
-            const float safetyMargin = 3.0f;
-            const float clearance = robotRadius + safetyMargin;
             for (int c = 0; c < cols; ++c) {
                 for (int r = 0; r < rows; ++r) {
                     glm::vec2 cellCenter = cellToWorld(c, r, env.entityPos);
@@ -33,10 +37,7 @@ void NavGrid::bake(const Environment& env, float robotRadius, const class Robot*
         }
     }
 
-    const float safetyMargin = 3.0f;
-    const float clearance = robotRadius + safetyMargin;
-
-    // 2. РЕЖИМ ЛІДАРА (ДИНАМІЧНЕ НАКОПИЧЕННЯ)
+    // 2. РЕЖИМ ЛІДАРА(ДИНАМІЧНЕ НАКОПИЧЕННЯ)
     if (useLidar) {
         if (robot) {
             const auto& impactPoints = robot->getLidar().getImpactPoints();
@@ -56,8 +57,9 @@ void NavGrid::bake(const Environment& env, float robotRadius, const class Robot*
                             
                             if (tc >= 0 && tc < cols && tr >= 0 && tr < rows) {
                                 glm::vec2 cellCenter = cellToWorld(tc, tr, env.entityPos);
-                                if (glm::distance(cellCenter, impactPoints[i]) < clearance) {
+                                if (glm::distance(cellCenter, impactPoints[i]) < clearance && !blocked[tc][tr]) {
                                     blocked[tc][tr] = true; // Додаємо нову перешкоду поверх старих
+                                    changed = true;
                                 }
                             }
                         }
@@ -96,6 +98,7 @@ void NavGrid::bake(const Environment& env, float robotRadius, const class Robot*
             }
         }
     }
+    return changed;
 }
 
 glm::vec2 NavGrid::cellToWorld(int col, int row, const glm::vec2& arenaPos) const {

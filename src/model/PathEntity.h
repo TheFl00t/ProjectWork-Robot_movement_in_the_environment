@@ -6,7 +6,9 @@
 class PathEntity : public Entity {
 public:
     std::vector<glm::vec2> waypoints;
-    int renderType = 0; // 0 = Line, 1 = Dots, 2 = Squares
+    // 0 = Line, 1 = Dots, 2 = Squares, 3 = Segments (пари точок)
+    int renderType = 0;
+    float dotRadius = 4.0f; // радіус кружечків (renderType 1)
     float elementSize = 20.0f;
 
     // межі для обрізання squere точок
@@ -24,5 +26,5 @@ public:
 
     void update(float dt) override {}
 
-    void drawVisitor(class Renderer* renderer) override;
+    void accept(IEntityVisitor& visitor) const override { visitor.visit(*this); }
 };

@@ -21,6 +21,13 @@
     "line_width": 2.5,
     "render_type": 0
   },
+  "physics": {
+    "angular_accel": 8.0,
+    "brake_decel": 800.0,
+    "linear_accel": 400.0,
+    "max_angular_speed": 3.1415927410125732,
+    "velocity": 300.0
+  },
   "simulation": {
     "autonomous_mode": false,
     "cell_size": 20.0,

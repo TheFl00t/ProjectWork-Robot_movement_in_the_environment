@@ -1,0 +1,4 @@
+=== Drive benchmark: open.json (cell 20 px, margin 4 px, look-ahead 40 px, Theta* line-of-sight margin 1 cell, pairs 200, seed 42; means over the 200 pairs where every algorithm arrived) ===
+algorithm          arrived contacts   runs_w_c   time_s  driven_px  planned_px speed_px/s  cte_rms  cte_max  min_clear
+AStarEuclid        200/200        0          0     4.87      452.1       468.3       91.1     2.37    13.50       1.30
+ThetaStar          200/200        0          0     3.52      446.4       449.5      124.9     1.54    13.50       1.65

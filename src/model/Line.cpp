@@ -1,5 +1,4 @@
 #include "Line.h"
-#include "../view/Renderer.h"
 
 Line::Line() 
     : Entity(glm::vec2(0.0f, 0.0f))
@@ -10,10 +9,6 @@ Line::Line()
 }
 
 Line::~Line() {}
-
-void Line::drawVisitor(Renderer* renderer) {
-    renderer->drawLine(this);
-}
 
 void Line::setPoints(glm::vec2 start, glm::vec2 end) {
     ptStart = start;

@@ -25,5 +25,5 @@ public:
         return active && glm::distance(point, entityPos) < clickRadius;
     }
 
-    void drawVisitor(class Renderer* renderer) override;
+    void accept(IEntityVisitor& visitor) const override { visitor.visit(*this); }
 };

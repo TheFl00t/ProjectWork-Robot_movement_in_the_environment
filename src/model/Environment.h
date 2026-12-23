@@ -22,7 +22,7 @@ public:
 
     bool getBounds(glm::vec2& outMin, glm::vec2& outMax) const override;
     void resizeByGizmo(const glm::vec2& mousePos) override;
-    void drawVisitor(class Renderer* renderer) override;
+    void accept(IEntityVisitor& visitor) const override { visitor.visit(*this); }
 
     void setDimensions(float w, float h);
 
@@ -31,4 +31,5 @@ public:
     // Обновленный метод детекции коллизий
     CollisionInfo checkCollisionResult(Robot* robot);
     void removeObstacle(Obstacle* obs);
+    void clearObstacles() { obstacles.clear(); } // для відновлення карти зі знімка
 };

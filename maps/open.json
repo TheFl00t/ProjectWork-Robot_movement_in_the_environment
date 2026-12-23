@@ -1,0 +1,70 @@
+{
+  "arena": {
+    "position": [22.0, 20.0],
+    "width": 980.0,
+    "height": 700.0
+  },
+  "robot_start": {
+    "position": [90.0, 90.0],
+    "angle": 0.0
+  },
+  "obstacles": [
+    {
+      "type": "circle",
+      "position": [320.0, 240.0],
+      "radius": 45.0,
+      "style": {
+        "draw_mode": "FillAndOutline",
+        "fill_color": [0.5, 0.5, 0.5, 0.4],
+        "line_width": 1.5,
+        "outline_color": [1.0, 1.0, 1.0, 1.0]
+      }
+    },
+    {
+      "type": "circle",
+      "position": [690.0, 480.0],
+      "radius": 55.0,
+      "style": {
+        "draw_mode": "FillAndOutline",
+        "fill_color": [0.5, 0.5, 0.5, 0.4],
+        "line_width": 1.5,
+        "outline_color": [1.0, 1.0, 1.0, 1.0]
+      }
+    },
+    {
+      "type": "rect",
+      "position": [510.0, 360.0],
+      "width": 110.0,
+      "height": 70.0,
+      "style": {
+        "draw_mode": "FillAndOutline",
+        "fill_color": [0.5, 0.5, 0.5, 0.4],
+        "line_width": 1.5,
+        "outline_color": [1.0, 1.0, 1.0, 1.0]
+      }
+    },
+    {
+      "type": "circle",
+      "position": [260.0, 540.0],
+      "radius": 38.0,
+      "style": {
+        "draw_mode": "FillAndOutline",
+        "fill_color": [0.5, 0.5, 0.5, 0.4],
+        "line_width": 1.5,
+        "outline_color": [1.0, 1.0, 1.0, 1.0]
+      }
+    },
+    {
+      "type": "rect",
+      "position": [780.0, 200.0],
+      "width": 90.0,
+      "height": 60.0,
+      "style": {
+        "draw_mode": "FillAndOutline",
+        "fill_color": [0.5, 0.5, 0.5, 0.4],
+        "line_width": 1.5,
+        "outline_color": [1.0, 1.0, 1.0, 1.0]
+      }
+    }
+  ]
+}

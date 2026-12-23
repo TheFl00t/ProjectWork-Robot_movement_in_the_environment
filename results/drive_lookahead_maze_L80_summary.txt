@@ -1,0 +1,3 @@
+=== Drive benchmark: maze.json (cell 20 px, margin 4 px, look-ahead 80 px, Theta* line-of-sight margin 1 cell, pairs 100, seed 42; means over the 99 pairs where every algorithm arrived) ===
+algorithm          arrived contacts   runs_w_c   time_s  driven_px  planned_px speed_px/s  cte_rms  cte_max  min_clear
+AStarEuclid         99/100        7          2     8.57      758.8       798.9       84.5     4.87    23.45       0.00

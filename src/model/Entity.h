@@ -3,7 +3,7 @@
 #include "../config.h"
 #include <memory>
 
-class Renderer;
+#include "IEntityVisitor.h"
 
 enum class DrawMode {
     Outline,       
@@ -33,5 +33,6 @@ public:
     virtual bool containsPoint(glm::vec2 point) { return false; }
     virtual bool getBounds(glm::vec2& outMin, glm::vec2& outMax) const { return false; }
     virtual void resizeByGizmo(const glm::vec2& mousePos) {}
-    virtual void drawVisitor(class Renderer* renderer) = 0;
+    // Подвійна диспетчеризація (Visitor)
+    virtual void accept(IEntityVisitor& visitor) const = 0;
 };

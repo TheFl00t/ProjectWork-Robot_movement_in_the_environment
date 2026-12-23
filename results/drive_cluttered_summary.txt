@@ -1,0 +1,7 @@
+=== Drive benchmark: cluttered.json (cell 20 px, margin 4 px, look-ahead 40 px, Theta* line-of-sight margin 1 cell, pairs 100, seed 42; means over the 100 pairs where every algorithm arrived) ===
+algorithm          arrived contacts   runs_w_c   time_s  driven_px  planned_px speed_px/s  cte_rms  cte_max  min_clear
+AStarEuclid        100/100        0          0     5.93      507.5       530.2       84.7     2.74    13.50       0.95
+AStarOctile        100/100        0          0     5.83      508.8       530.2       86.5     2.80    13.50       0.89
+Dijkstra           100/100        0          0     5.47      512.1       530.2       92.8     2.71    13.50       3.72
+GreedyBestFirst    100/100        0          0     6.51      533.9       559.7       82.3     2.78    13.50       0.63
+ThetaStar          100/100        0          0     5.38      507.2       522.9       94.2     2.49    13.50       1.41

@@ -1,7 +1,5 @@
 #include "Renderer.h"
 
-#include "../controller/Scene.h"
-
 #include "../model/Entity.h"
 #include "../model/Robot.h"
 #include "../model/Environment.h"
@@ -9,6 +7,9 @@
 #include "../model/RectObstacle.h"
 #include "../model/Line.h"
 #include "../model/Point.h"
+#include "../model/PathEntity.h"
+#include "../model/TargetPoint.h"
+#include "../model/NavGrid.h"
 
 #include "CircleMesh.h"
 #include "RectMesh.h"
@@ -58,10 +59,19 @@ void Renderer::freeEntityMesh(const Entity* entity) {
     }
 }
 
-void Renderer::renderEntity(Entity* entity) {
+void Renderer::renderEntity(const Entity* entity) {
     if (!entity || !currentShader) return;
-    entity->drawVisitor(this);
+    entity->accept(*this); // об'єкт сам обере потрібний visit()
 }
+
+void Renderer::visit(const Robot& robot)            { drawRobot(&robot); }
+void Renderer::visit(const Environment& env)        { drawEnvironment(&env); }
+void Renderer::visit(const CircleObstacle& circle)  { drawCircleObstacle(&circle); }
+void Renderer::visit(const RectObstacle& rect)      { drawRectObstacle(&rect); }
+void Renderer::visit(const Line& line)              { drawLine(&line); }
+void Renderer::visit(const Point& point)            { drawPoint(&point); }
+void Renderer::visit(const PathEntity& path)        { drawPath(&path); }
+void Renderer::visit(const TargetPoint& target)     { drawTargetPoint(&target); }
 
 void Renderer::internalRender(const Entity* entity, Mesh* mesh) {
     currentShader->use();
@@ -96,6 +106,19 @@ void Renderer::drawRobot(const Robot* robot) {
     
     static_cast<CircleMesh*>(mesh)->setRadius(robot->getRadius());
     internalRender(robot, mesh);
+
+    // Мітка напрямку: відрізок від центра до краю корпусу в бік курсу
+    // Нульова прозорість = мітку вимкнено
+    if (robot->headingMarkColor.a <= 0.0f) return;
+    static LineMesh headingMesh;
+    const glm::vec2 tip = robot->entityPos + robot->getHeading() * robot->getRadius();
+    headingMesh.updateLine(robot->entityPos, tip);
+
+    currentShader->setMat4("uModel", glm::mat4(1.0f));
+    currentShader->setVec4("uColor", robot->headingMarkColor);
+    glLineWidth(robot->style.lineWidth);
+    headingMesh.draw(GL_LINES);
+    glLineWidth(1.0f);
 }
 
 void Renderer::drawEnvironment(const Environment* env) {
@@ -176,7 +199,7 @@ void Renderer::drawPath(const PathEntity* path) {
     else if (path->renderType == 1) {
         // === ТОЧКИ ===
         static CircleMesh pathDotMesh(4.0f, 16);
-        pathDotMesh.setRadius(4.0f);
+        pathDotMesh.setRadius(path->dotRadius);
 
         for (const auto& pt : path->waypoints) {
             // Якщо центр вейпоінту через математику округлення виліз за стіну арени — не малюємо його
@@ -189,6 +212,18 @@ void Renderer::drawPath(const PathEntity* path) {
             pathDotMesh.draw(GL_TRIANGLE_FAN);
         }
     } 
+    else if (path->renderType == 3) {
+        // === ОКРЕМІ ВІДРІЗКИ (пунктир): пара точок = один штрих ===
+        PathMesh*& mesh = pathMeshCache[path];
+        if (!mesh) mesh = new PathMesh();
+
+        mesh->updatePath(path->waypoints);
+        currentShader->setMat4("uModel", glm::mat4(1.0f));
+
+        glLineWidth(path->style.lineWidth);
+        mesh->draw(GL_LINES);
+        glLineWidth(1.0f);
+    }
     else if (path->renderType == 2) {
         // === КВАДРАТИ ===
         // використовуємо false (нецентрований меш) для точного розрахунку зрізів
@@ -235,22 +270,19 @@ void Renderer::drawPath(const PathEntity* path) {
     }
 }
 
-void Renderer::drawGrid(const Scene* scene) {
-    if (!scene || !currentShader) return;
-
-    const NavGrid& grid = scene->getNavGrid();
-    Environment* env = const_cast<Scene*>(scene)->getEnvironmentPointer();
-    if (!env) return;
+void Renderer::drawGrid(const NavGrid& grid, const Environment& environment, GridOptions options) {
+    if (!currentShader) return;
+    const Environment* env = &environment;
 
     glm::vec2 arenaLeftTop = env->entityPos;
 
     // 1. ВІДМАЛЬОВУВАННЯ ЗАПОВНЕННЯ ЗАБЛОКОВАНИХ ЯЧЕЄК
-    if (scene->showBlockedCells) {
+    if (options.showBlockedCells) {
         static RectMesh cellMesh(grid.cellSize, grid.cellSize, false);
         cellMesh.updateDimensions(grid.cellSize, grid.cellSize);
 
         currentShader->use();
-        currentShader->setVec4("uColor", glm::vec4(1.0f, 0.0f, 0.0f, 0.18f));
+        currentShader->setVec4("uColor", options.blockedColor);
 
         for (int c = 0; c < grid.cols; ++c) {
             for (int r = 0; r < grid.rows; ++r) {
@@ -286,11 +318,11 @@ void Renderer::drawGrid(const Scene* scene) {
     }
 
     // 2. ВІДМАЛЬОВУВАННЯ ЛІНІЙ СІТКИ
-    if (scene->showGrid) {
+    if (options.showGrid) {
         static LineMesh gridLineMesh;
         currentShader->use();
         currentShader->setMat4("uModel", glm::mat4(1.0f));
-        currentShader->setVec4("uColor", glm::vec4(1.0f, 1.0f, 1.0f, 0.08f)); // Дуже тонкі білі лінії
+        currentShader->setVec4("uColor", options.gridColor);
         glLineWidth(1.0f);
 
         // Вертикальні лінії сітки

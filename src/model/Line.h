@@ -11,7 +11,7 @@ public:
     ~Line();
 
     void update(float dt) override {}
-    void drawVisitor(class Renderer* renderer) override;
+    void accept(IEntityVisitor& visitor) const override { visitor.visit(*this); }
 
     void setPoints(glm::vec2 start, glm::vec2 end);
 };

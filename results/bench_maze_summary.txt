@@ -1,0 +1,7 @@
+=== Benchmark: maze.json (cell 20 px, margin 4 px, grid 49x35, free cells 1148, pairs 200, seed 42, repeats 5, Theta* line-of-sight margin 1 cell) ===
+algorithm            found    mean_ms  median_ms  expanded  length_px  vs_best%  points  turn_deg
+AStarEuclid        200/200     0.0221     0.0138     320.0      810.4    103.14    37.0     453.8
+AStarOctile        200/200     0.0212     0.0122     299.7      810.4    103.14    37.0     400.3
+Dijkstra           200/200     0.0302     0.0291     615.0      810.4    103.14    37.0     291.1
+GreedyBestFirst    200/200     0.0081     0.0040     131.4      875.5    109.51    39.8     355.5
+ThetaStar          200/200     0.2786     0.1570     296.6      786.8    100.00    17.2     207.8

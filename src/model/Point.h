@@ -8,7 +8,7 @@ public:
     ~Point();
 
     void update(float dt) override;
-    void drawVisitor(class Renderer* renderer) override;
+    void accept(IEntityVisitor& visitor) const override { visitor.visit(*this); }
     
     void setAlpha(float alpha);
 };
